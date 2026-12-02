@@ -143,7 +143,7 @@ JOINT_KD_FLAT = tuple(GO2_ACTUATORS[jt].kd for _ in FEET for jt in JOINT_TYPES)
 # Velocity command envelope.
 #
 # One envelope on every terrain, and it is gait-switching's: forward speed ramps to
-# TOP_SPEED, with the same lateral and yaw ranges.
+# TOP_SPEED, with the same lateral range. Yaw is wider: +-2.0 rad/s against its +-1.0.
 #
 # Two things were tried and dropped, both because of what they did to the gait:
 #
@@ -161,7 +161,7 @@ JOINT_KD_FLAT = tuple(GO2_ACTUATORS[jt].kd for _ in FEET for jt in JOINT_TYPES)
 
 REVERSE_SPEED = 1.0
 LIN_VEL_Y = (-0.5, 0.5)
-ANG_VEL_Z = (-1.0, 1.0)
+ANG_VEL_Z = (-2.0, 2.0)
 
 # PPO rollout length. Lives here rather than in rl_cfg.py because the ramp below needs it
 # to convert iterations to env steps; rl_cfg.py imports it back.

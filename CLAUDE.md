@@ -269,7 +269,7 @@ instantly on any patch below the threshold and can never fire above it. Do not p
 
 **One speed envelope on every terrain, and it is gait-switching's.** Forward speed ramps
 0 → 1.5, 1000 → 2.5, 2000 → 3.0 m/s (`_LIN_VEL_X_STAGE_ITERS`; `TOP_SPEED` is its last rung), with
-lateral ±0.5 and yaw ±1.0. Two things were tried and removed, and neither should come back without
+lateral ±0.5 and yaw ±2.0 (yaw is the one range wider than gait-switching's ±1.0). Two things were tried and removed, and neither should come back without
 a reason the first attempt did not have:
 
 - *A ladder to 4.0 m/s.* It worked by the numbers — 3.36 m/s reached at a 3.5 command, 2.87 at 3.0,
