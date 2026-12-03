@@ -245,8 +245,8 @@ def make_environment(meshcat: Meshcat) -> tuple[DiagramBuilder, MultibodyPlant, 
     assert actuator_joints == list(JOINT_NAMES), (
         f"MJCF actuator order {actuator_joints} != JOINT_NAMES {list(JOINT_NAMES)}")
 
-    # The XML's own joint dynamics are tuned for a trajectory-optimization consumer
-    # that supplies its own actuator model (damping 0.05, no frictionloss). Override
+    # The XML's own joint damping (0.1, Unitree's unitree_mujoco value) is chosen for a
+    # trajectory-optimization consumer and does not match the table's 2.0. Override
     # from GO2_ACTUATORS so this sim and mjlab stay on one table. Armature already
     # matches, but set it anyway rather than depend on that.
     for i in range(plant.num_actuators()):

@@ -92,11 +92,11 @@ def _apply_joint_dynamics(spec: mujoco.MjSpec) -> None:
   from the XML, and ``_actuator_cfgs()``'s arguments are decorative.
 
   That went unnoticed while the XML happened to agree with the table. It does not
-  agree any more -- ``go2_mjcf`` carries damping 0.05 and no frictionloss, tuned
-  for a trajectory-optimization consumer that supplies its own actuator model --
-  so without this the flat task would quietly lose 40x its joint damping and all
-  of its dry friction, and the ``scale`` DR terms would randomize about the wrong
-  centre.
+  agree any more -- ``go2_mjcf`` carries damping 0.1 (Unitree's ``unitree_mujoco``
+  value; frictionloss 0.2 and armature 0.01 / 0.02 do match the table), chosen
+  for a trajectory-optimization consumer -- so without this the flat task would
+  quietly lose 20x its joint damping, and the ``scale`` DR term would randomize
+  about the wrong centre.
 
   The rugged task does not need this (``BuiltinPositionActuatorCfg`` really does
   apply the overrides) but is unharmed by it: ``rugged/robot.get_spec()`` wraps

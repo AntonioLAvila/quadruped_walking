@@ -187,7 +187,7 @@ gone from the dependency list — nothing imports it any more. Consequences wort
   them by hand. The actuation input port is ordered by `JointActuatorIndex`, which follows XML
   order; both scripts **assert** that equals `JOINT_NAMES` order, because a mismatch would just
   permute the legs and still produce a plausible-looking gait.
-- Drake reads `armature` (already matching `GO2_ACTUATORS`) and `damping` (0.05, which does **not**
+- Drake reads `armature` (already matching `GO2_ACTUATORS`) and `damping` (0.1, which does **not**
   match) off the XML. Both scripts override from the table, as before.
 - Effort limits come from `<motor forcerange>` = the datasheet peaks 23.7/45.43, not the table's
   derated 23.5/45.0. Harmless: Drake's `effort_limit` is advisory on the actuation port, and both
